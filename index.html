@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Para Mamá ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── PANTALLA DE INICIO CINEMATOGRÁFICA ─── -->
+<div id="startScreen">
+
+  <!-- Suelo del intro -->
+  <div class="intro-ground"></div>
+
+  <!-- Pétalos de fondo -->
+  <div class="petals-bg" id="petalsBg"></div>
+
+  <!-- Niño que entra caminando desde la izquierda -->
+  <div id="introChar">
+    <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+      <g class="arm arm-left">
+        <path d="M26 55 C20 65, 22 78, 28 82 C32 80, 30 65, 34 55 Z" fill="#c4906a"/>
+        <path d="M24 48 C18 60, 22 70, 28 68 C32 60, 34 50, 34 48 Z" fill="#2ecc71"/>
+      </g>
+      <g class="leg leg-left">
+        <path d="M38 90 C36 100, 38 112, 38 118 C44 118, 46 100, 46 90 Z" fill="#34495e"/>
+        <path d="M34 116 C30 118, 32 124, 38 124 L46 124 C48 120, 46 116, 42 116 Z" fill="#ecf0f1"/>
+        <path d="M36 120 L44 120" stroke="#e74c3c" stroke-width="1.5"/>
+      </g>
+      <path d="M32 48 C45 46, 58 46, 68 48 C72 65, 70 90, 64 92 C45 94, 35 94, 30 92 C26 88, 28 65, 32 48 Z" fill="#27ae60"/>
+      <path d="M40 75 C45 85, 55 85, 60 75 C60 85, 55 90, 45 90 C40 90, 38 85, 40 75 Z" fill="#2ecc71"/>
+      <path d="M45 48 L50 60 L55 48" stroke="#ecf0f1" stroke-width="2" fill="none"/>
+      <path d="M44 42 C44 48, 56 48, 56 42 Z" fill="#b07d58"/>
+      <path d="M28 35 C28 10, 72 10, 72 35 C72 50, 65 55, 50 55 C35 55, 28 50, 28 35 Z" fill="#2ecc71"/>
+      <path d="M36 28 C36 12, 64 12, 64 28 C68 42, 58 48, 50 48 C42 48, 32 42, 36 28 Z" fill="#d4a373"/>
+      <circle cx="45" cy="18" r="7" fill="#2c3e50"/><circle cx="55" cy="18" r="7" fill="#2c3e50"/><circle cx="50" cy="14" r="8" fill="#2c3e50"/>
+      <circle cx="38" cy="22" r="5" fill="#2c3e50"/><circle cx="62" cy="22" r="5" fill="#2c3e50"/>
+      <rect x="36" y="26" width="12" height="8" rx="2" fill="none" stroke="#34495e" stroke-width="2"/>
+      <rect x="52" y="26" width="12" height="8" rx="2" fill="none" stroke="#34495e" stroke-width="2"/>
+      <line x1="48" y1="28" x2="52" y2="28" stroke="#34495e" stroke-width="2"/>
+      <circle cx="42" cy="30" r="1.5" fill="#2c3e50"/><circle cx="58" cy="30" r="1.5" fill="#2c3e50"/>
+      <path d="M46 38 C50 40, 54 38, 54 38" fill="none" stroke="#8e5a3c" stroke-width="1.5" stroke-linecap="round"/>
+      <g class="leg leg-right">
+        <path d="M54 90 C52 100, 54 112, 54 118 C60 118, 62 100, 62 90 Z" fill="#34495e"/>
+        <path d="M50 116 C46 118, 48 124, 54 124 L62 124 C64 120, 62 116, 58 116 Z" fill="#ecf0f1"/>
+        <path d="M52 120 L60 120" stroke="#e74c3c" stroke-width="1.5"/>
+      </g>
+      <g class="arm arm-right">
+        <path d="M74 55 C80 65, 78 78, 72 82 C68 80, 70 65, 66 55 Z" fill="#d4a373"/>
+        <path d="M76 48 C82 60, 78 70, 72 68 C68 60, 66 50, 66 48 Z" fill="#27ae60"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Bocadillo que aparece cuando el niño llega -->
+  <div id="introBubble">¡Hola, mamá! 🌸</div>
+
+  <!-- Título y botón — aparecen después del niño -->
+  <div id="introContent">
+    <h1>Para Mamá 🌸<br><span style="font-size:0.65em;opacity:0.75">con todo mi amor</span></h1>
+    <p>Un pequeño viaje especial para ti</p>
+    <button id="startBtn">✨ Empezar el viaje</button>
+  </div>
+
+</div>
+
+<!-- ─── CONTROLES ─── -->
+<div id="progressBar"></div>
+<button id="muteBtn">🔊</button>
+<div id="hintText">👉 Desliza para avanzar</div>
+
+<!-- ─── AUDIO ─── -->
+<audio id="music" loop>
+  <source src="audio/musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ─── CANVAS PARTÍCULAS ─── -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- ─── MUNDO ─── -->
+<div id="world">
+
+  <div id="bgLayer"></div>
+  <div id="cloudsLayer"></div>
+
+  <svg id="sun" viewBox="0 0 70 70" style="position:absolute;top:5vh;left:8vw;width:70px;z-index:2">
+    <circle cx="35" cy="35" r="22" fill="#FFD93D" opacity="0.95"/>
+    <circle cx="35" cy="35" r="17" fill="#FFE566"/>
+    <g stroke="#FFD93D" stroke-width="3" stroke-linecap="round" opacity="0.6">
+      <line x1="35" y1="5" x2="35" y2="0"/><line x1="35" y1="65" x2="35" y2="70"/>
+      <line x1="5" y1="35" x2="0" y2="35"/><line x1="65" y1="35" x2="70" y2="35"/>
+      <line x1="14" y1="14" x2="10" y2="10"/><line x1="56" y1="14" x2="60" y2="10"/>
+      <line x1="14" y1="56" x2="10" y2="60"/><line x1="56" y1="56" x2="60" y2="60"/>
+    </g>
+  </svg>
+
+  <div id="midLayer"></div>
+  <div id="groundLayer"><div class="ground-strip"></div></div>
+
+  <!-- 1. PIEDRA (110vw) -->
+  <div id="rock" class="stop-element" style="left:108vw">
+    <svg width="120" height="70" viewBox="0 0 120 70">
+      <ellipse cx="60" cy="52" rx="55" ry="28" fill="#8a8a8a"/>
+      <ellipse cx="60" cy="46" rx="52" ry="25" fill="#9e9e9e"/>
+      <ellipse cx="45" cy="38" rx="22" ry="14" fill="#b0b0b0" opacity="0.5"/>
+      <ellipse cx="72" cy="32" rx="14" ry="8" fill="#6a9e42" opacity="0.6"/>
+      <ellipse cx="40" cy="36" rx="10" ry="6" fill="#7ab052" opacity="0.5"/>
+      <ellipse cx="38" cy="34" rx="8" ry="4" fill="white" opacity="0.15"/>
+    </svg>
+  </div>
+  <div id="polaroid1" class="polaroid" style="left:104vw; --rot:-4deg;">
+    <img src="img/foto1.jpg" alt="Foto 1" onerror="this.style.background='#d4c5b0';this.style.display='block'">
+    <div class="caption">Porque nada pides y todo das</div>
+    <button class="polaroid-btn" onclick="closePolaroid(1)">Seguir andando →</button>
+  </div>
+
+  <!-- 2. TOBOGÁN (220vw) -->
+  <div id="slide" class="stop-element" style="left:218vw">
+    <svg width="180" height="160" viewBox="0 0 180 160">
+      <line x1="20" y1="10" x2="20" y2="140" stroke="#c8a070" stroke-width="8" stroke-linecap="round"/>
+      <line x1="50" y1="10" x2="50" y2="140" stroke="#c8a070" stroke-width="8" stroke-linecap="round"/>
+      <line x1="20" y1="35" x2="50" y2="35" stroke="#c8a070" stroke-width="5" stroke-linecap="round"/>
+      <line x1="20" y1="60" x2="50" y2="60" stroke="#c8a070" stroke-width="5" stroke-linecap="round"/>
+      <line x1="20" y1="85" x2="50" y2="85" stroke="#c8a070" stroke-width="5" stroke-linecap="round"/>
+      <line x1="20" y1="110" x2="50" y2="110" stroke="#c8a070" stroke-width="5" stroke-linecap="round"/>
+      <rect x="10" y="5" width="60" height="12" rx="4" fill="#e0b880"/>
+      <path d="M60 12 Q130 60 170 155" fill="none" stroke="#e06060" stroke-width="14" stroke-linecap="round"/>
+      <path d="M60 12 Q130 60 170 155" fill="none" stroke="#f08080" stroke-width="10" stroke-linecap="round"/>
+      <path d="M54 8 Q124 56 164 150" fill="none" stroke="#c04040" stroke-width="3"/>
+      <path d="M66 16 Q136 64 176 160" fill="none" stroke="#c04040" stroke-width="3"/>
+      <line x1="130" y1="90" x2="145" y2="155" stroke="#c8a070" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div id="polaroid2" class="polaroid" style="left:222vw; bottom:72vh; --rot:3deg;">
+    <img src="img/foto2.jpg" alt="Foto 2" onerror="this.style.background='#b0c5d4';this.style.display='block'">
+    <div class="caption">En los momentos altos y bajos</div>
+    <button class="polaroid-btn" onclick="closePolaroid(2)">Seguir andando →</button>
+  </div>
+
+  <!-- 3. ÁRBOL (330vw) -->
+  <div id="tree" class="stop-element" style="left:325vw">
+    <svg width="200" height="220" viewBox="0 0 200 220">
+      <path d="M88 220 Q90 170 85 140 Q95 130 110 140 Q108 170 112 220 Z" fill="#8B5E3C"/>
+      <path d="M90 180 Q88 160 86 145" stroke="#6B4423" stroke-width="3" fill="none"/>
+      <ellipse cx="100" cy="100" rx="75" ry="80" fill="#4a9e38"/>
+      <ellipse cx="100" cy="85" rx="65" ry="65" fill="#5aae48"/>
+      <ellipse cx="100" cy="70" rx="50" ry="55" fill="#6abe58"/>
+      <ellipse cx="78" cy="58" rx="20" ry="16" fill="#7ace68" opacity="0.5"/>
+      <path d="M88 218 Q75 215 65 222" stroke="#6B4423" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M112 218 Q125 215 135 222" stroke="#6B4423" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <line x1="130" y1="60" x2="130" y2="95" stroke="#8B5E3C" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <circle cx="130" cy="56" r="2" fill="#8B5E3C"/>
+    </svg>
+  </div>
+  <div id="polaroid3" class="polaroid" style="left:336vw; bottom:74vh; --rot:2deg;">
+    <img src="img/foto3.jpg" alt="Foto 3" onerror="this.style.background='#c8d4b0';this.style.display='block'">
+    <div class="caption">Por ayudarme a crecer</div>
+    <button class="polaroid-btn" onclick="closePolaroid(3)">Seguir andando →</button>
+  </div>
+
+  <!-- 4. LA FUENTE (440vw) -->
+  <div id="fountain" class="stop-element" style="left:437vw">
+    <svg width="160" height="140" viewBox="0 0 160 140">
+      <ellipse cx="80" cy="125" rx="72" ry="16" fill="#8090a8"/>
+      <ellipse cx="80" cy="120" rx="68" ry="14" fill="#a0b4c8"/>
+      <rect x="14" y="100" width="132" height="22" rx="4" fill="#9aaec0"/>
+      <ellipse cx="80" cy="102" rx="62" ry="10" fill="#5a9ed4" opacity="0.6"/>
+      <ellipse cx="80" cy="102" rx="54" ry="7" fill="#7ab8e8" opacity="0.5"/>
+      <rect x="68" y="50" width="24" height="52" rx="6" fill="#b0c4d8"/>
+      <ellipse cx="80" cy="52" rx="40" ry="10" fill="#a0b4c8"/>
+      <ellipse cx="80" cy="48" rx="38" ry="9" fill="#b4c8dc"/>
+      <ellipse cx="80" cy="50" rx="34" ry="7" fill="#5a9ed4" opacity="0.5"/>
+      <path d="M80 30 Q75 40 70 50" stroke="#7ab8e8" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/>
+      <path d="M80 30 Q85 40 90 50" stroke="#7ab8e8" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/>
+      <circle cx="80" cy="28" r="5" fill="#c8d8e8"/>
+      <ellipse cx="80" cy="102" rx="30" ry="5" fill="none" stroke="#9ac8e4" stroke-width="1.5" opacity="0.6">
+        <animate attributeName="rx" values="10;50;10" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite"/>
+      </ellipse>
+    </svg>
+  </div>
+  <div id="polaroid4" class="polaroid" style="left:443vw; --rot:5deg;">
+    <img src="img/foto4.jpg" alt="Foto 4" onerror="this.style.background='#b0d0e0';this.style.display='block'">
+    <div class="caption">Mi reflejo del alma</div>
+    <button class="polaroid-btn" onclick="closePolaroid(4)">Seguir andando →</button>
+  </div>
+
+  <!-- 5. EL PUENTE (550vw) -->
+  <div id="bridge" class="stop-element" style="left:545vw; bottom:calc(38vh - 20px)">
+    <svg width="260" height="120" viewBox="0 0 260 120">
+      <ellipse cx="130" cy="115" rx="120" ry="18" fill="#5a9ed4" opacity="0.4"/>
+      <rect x="10" y="55" width="240" height="15" rx="3" fill="#c8a070"/>
+      <rect x="10" y="58" width="240" height="3" rx="1" fill="#e0b880" opacity="0.6"/>
+      <rect x="18" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <rect x="42" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <rect x="66" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <rect x="90" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <rect x="114" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <rect x="138" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <rect x="162" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <rect x="186" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <rect x="210" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <rect x="234" y="55" width="14" height="15" rx="1" fill="#b89060" opacity="0.4"/>
+      <line x1="10" y1="55" x2="10" y2="10" stroke="#c8a070" stroke-width="6" stroke-linecap="round"/>
+      <line x1="10" y1="10" x2="250" y2="10" stroke="#c8a070" stroke-width="5" stroke-linecap="round"/>
+      <line x1="250" y1="10" x2="250" y2="55" stroke="#c8a070" stroke-width="6" stroke-linecap="round"/>
+      <line x1="50" y1="10" x2="50" y2="55" stroke="#c8a070" stroke-width="3"/>
+      <line x1="90" y1="10" x2="90" y2="55" stroke="#c8a070" stroke-width="3"/>
+      <line x1="130" y1="10" x2="130" y2="55" stroke="#c8a070" stroke-width="3"/>
+      <line x1="170" y1="10" x2="170" y2="55" stroke="#c8a070" stroke-width="3"/>
+      <line x1="210" y1="10" x2="210" y2="55" stroke="#c8a070" stroke-width="3"/>
+      <rect x="110" y="0" width="42" height="30" rx="3" fill="#e0b880" stroke="#c8a070" stroke-width="1.5"/>
+      <text x="131" y="19" text-anchor="middle" font-size="9" fill="#8B5E3C" font-family="serif">📷</text>
+    </svg>
+  </div>
+  <div id="polaroid5" class="polaroid" style="left:551vw; bottom:68vh; --rot:-3deg;">
+    <img src="img/foto5.jpg" alt="Foto 5" onerror="this.style.background='#c0c8d8';this.style.display='block'">
+    <div class="caption">El puente sobre el vacío</div>
+    <button class="polaroid-btn" onclick="closePolaroid(5)">Seguir andando →</button>
+  </div>
+
+  <!-- 6. EL JARDÍN (655vw) -->
+  <div id="garden" class="stop-element" style="left:650vw">
+    <svg width="240" height="200" viewBox="0 0 240 200">
+      <g opacity="0.7">
+        <circle cx="20" cy="170" r="8" fill="#ff9ec8"/><circle cx="20" cy="170" r="5" fill="#ffe082"/>
+        <line x1="20" y1="178" x2="20" y2="195" stroke="#6ab042" stroke-width="2"/>
+        <circle cx="50" cy="160" r="10" fill="#ff7eb0"/><circle cx="50" cy="160" r="6" fill="#fff9c4"/>
+        <line x1="50" y1="170" x2="50" y2="195" stroke="#6ab042" stroke-width="2"/>
+        <circle cx="200" cy="165" r="9" fill="#f48fb1"/><circle cx="200" cy="165" r="5" fill="#ffe082"/>
+        <line x1="200" y1="174" x2="200" y2="196" stroke="#6ab042" stroke-width="2"/>
+        <circle cx="225" cy="158" r="11" fill="#ff80ab"/><circle cx="225" cy="158" r="6" fill="#fff"/>
+        <line x1="225" y1="169" x2="225" y2="196" stroke="#6ab042" stroke-width="2"/>
+      </g>
+      <ellipse cx="120" cy="60" rx="22" ry="42" fill="#ff9ec8" transform="rotate(0,120,120)"/>
+      <ellipse cx="120" cy="60" rx="22" ry="42" fill="#ffb8d8" transform="rotate(45,120,120)"/>
+      <ellipse cx="120" cy="60" rx="22" ry="42" fill="#ff9ec8" transform="rotate(90,120,120)"/>
+      <ellipse cx="120" cy="60" rx="22" ry="42" fill="#ffb8d8" transform="rotate(135,120,120)"/>
+      <ellipse cx="120" cy="60" rx="22" ry="42" fill="#ff9ec8" transform="rotate(180,120,120)"/>
+      <ellipse cx="120" cy="60" rx="22" ry="42" fill="#ffb8d8" transform="rotate(225,120,120)"/>
+      <ellipse cx="120" cy="60" rx="22" ry="42" fill="#ff9ec8" transform="rotate(270,120,120)"/>
+      <ellipse cx="120" cy="60" rx="22" ry="42" fill="#ffb8d8" transform="rotate(315,120,120)"/>
+      <circle cx="120" cy="120" r="32" fill="#FFE082"/>
+      <circle cx="120" cy="120" r="26" fill="#FFD54F"/>
+      <circle cx="120" cy="120" r="18" fill="#FFCA28"/>
+      <rect x="104" y="104" width="32" height="32" rx="2" fill="white" stroke="#e0b000" stroke-width="1.5"/>
+      <path d="M120 152 Q115 170 112 196" stroke="#6ab042" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="108" cy="170" rx="14" ry="7" fill="#7ac852" transform="rotate(-30,108,170)"/>
+    </svg>
+  </div>
+  <div id="polaroid6" class="polaroid" style="left:652vw; bottom:71vh; --rot:6deg;">
+    <img src="img/foto6.jpg" alt="Foto 6" onerror="this.style.background='#e0c0d0';this.style.display='block'">
+    <div class="caption">La flor que embellece el mundo</div>
+    <button class="polaroid-btn" onclick="closePolaroid(6)">¡Al final! →</button>
+  </div>
+
+  <!-- 7. LA MESA FINAL (760vw) -->
+  <div id="table" class="stop-element" style="left:755vw">
+    <svg width="260" height="180" viewBox="0 0 260 180">
+      <rect x="30" y="90" width="18" height="90" rx="4" fill="#8B5E3C"/>
+      <rect x="212" y="90" width="18" height="90" rx="4" fill="#8B5E3C"/>
+      <rect x="38" y="120" width="12" height="60" rx="3" fill="#6B4423"/>
+      <rect x="220" y="120" width="12" height="60" rx="3" fill="#6B4423"/>
+      <rect x="10" y="72" width="240" height="20" rx="5" fill="#a07040"/>
+      <rect x="10" y="72" width="240" height="8" rx="5" fill="#c08050"/>
+      <rect x="0" y="80" width="260" height="12" rx="2" fill="#f5f0e8" opacity="0.7"/>
+      <rect x="40" y="50" width="12" height="28" rx="2" fill="#fffbf0" stroke="#e8d8b8" stroke-width="1"/>
+      <ellipse cx="46" cy="50" rx="6" ry="3" fill="#f0e8d0"/>
+      <path d="M46 46 Q44 40 46 36 Q48 40 46 46" fill="#FFB300" opacity="0.9"/>
+      <circle cx="46" cy="38" r="3" fill="#FF8C00" opacity="0.6"/>
+      <rect x="205" y="55" width="10" height="22" rx="2" fill="#fffbf0" stroke="#e8d8b8" stroke-width="1"/>
+      <ellipse cx="210" cy="55" rx="5" ry="2.5" fill="#f0e8d0"/>
+      <path d="M210 51 Q208 46 210 43 Q212 46 210 51" fill="#FFB300" opacity="0.9"/>
+      <rect x="95" y="38" width="70" height="46" rx="4" fill="#fff8e8" stroke="#c8a870" stroke-width="1.5"/>
+      <path d="M95 38 L130 62 L165 38" fill="none" stroke="#c8a870" stroke-width="1.5"/>
+      <circle cx="130" cy="61" r="7" fill="#c0445a"/>
+      <circle cx="130" cy="61" r="4" fill="#e05070"/>
+      <text x="130" y="64" text-anchor="middle" font-size="5" fill="white" font-family="serif">♥</text>
+      <path d="M180 72 Q175 55 178 48 Q182 46 186 48 Q189 55 184 72 Z" fill="#7ab8d4" opacity="0.8"/>
+      <circle cx="182" cy="44" r="5" fill="#ff9ec8"/>
+      <circle cx="178" cy="40" r="4" fill="#ffb8d8"/>
+      <circle cx="186" cy="40" r="4" fill="#ff80ab"/>
+    </svg>
+  </div>
+
+</div>
+<!-- FIN MUNDO -->
+
+<!-- ─── PERSONAJE ─── -->
+<div id="character" class="idle">
+  <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <g class="arm arm-left">
+      <path d="M26 55 C20 65, 22 78, 28 82 C32 80, 30 65, 34 55 Z" fill="#c4906a"/>
+      <path d="M24 48 C18 60, 22 70, 28 68 C32 60, 34 50, 34 48 Z" fill="#2ecc71"/>
+    </g>
+    <g class="leg leg-left">
+      <path d="M38 90 C36 100, 38 112, 38 118 C44 118, 46 100, 46 90 Z" fill="#34495e"/>
+      <path d="M34 116 C30 118, 32 124, 38 124 L46 124 C48 120, 46 116, 42 116 Z" fill="#ecf0f1"/>
+      <path d="M36 120 L44 120" stroke="#e74c3c" stroke-width="1.5"/>
+    </g>
+    <path d="M32 48 C45 46, 58 46, 68 48 C72 65, 70 90, 64 92 C45 94, 35 94, 30 92 C26 88, 28 65, 32 48 Z" fill="#27ae60"/>
+    <path d="M40 75 C45 85, 55 85, 60 75 C60 85, 55 90, 45 90 C40 90, 38 85, 40 75 Z" fill="#2ecc71"/>
+    <path d="M45 48 L50 60 L55 48" stroke="#ecf0f1" stroke-width="2" fill="none"/>
+    <path d="M44 42 C44 48, 56 48, 56 42 Z" fill="#b07d58"/>
+    <path d="M28 35 C28 10, 72 10, 72 35 C72 50, 65 55, 50 55 C35 55, 28 50, 28 35 Z" fill="#2ecc71"/>
+    <path d="M36 28 C36 12, 64 12, 64 28 C68 42, 58 48, 50 48 C42 48, 32 42, 36 28 Z" fill="#d4a373"/>
+    <circle cx="45" cy="18" r="7" fill="#2c3e50"/><circle cx="55" cy="18" r="7" fill="#2c3e50"/><circle cx="50" cy="14" r="8" fill="#2c3e50"/>
+    <circle cx="38" cy="22" r="5" fill="#2c3e50"/><circle cx="62" cy="22" r="5" fill="#2c3e50"/>
+    <rect x="36" y="26" width="12" height="8" rx="2" fill="none" stroke="#34495e" stroke-width="2"/>
+    <rect x="52" y="26" width="12" height="8" rx="2" fill="none" stroke="#34495e" stroke-width="2"/>
+    <line x1="48" y1="28" x2="52" y2="28" stroke="#34495e" stroke-width="2"/>
+    <circle cx="42" cy="30" r="1.5" fill="#2c3e50"/><circle cx="58" cy="30" r="1.5" fill="#2c3e50"/>
+    <path d="M46 38 C50 40, 54 38, 54 38" fill="none" stroke="#8e5a3c" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="leg leg-right">
+      <path d="M54 90 C52 100, 54 112, 54 118 C60 118, 62 100, 62 90 Z" fill="#34495e"/>
+      <path d="M50 116 C46 118, 48 124, 54 124 L62 124 C64 120, 62 116, 58 116 Z" fill="#ecf0f1"/>
+      <path d="M52 120 L60 120" stroke="#e74c3c" stroke-width="1.5"/>
+    </g>
+    <g class="arm arm-right">
+      <path d="M74 55 C80 65, 78 78, 72 82 C68 80, 70 65, 66 55 Z" fill="#d4a373"/>
+      <path d="M76 48 C82 60, 78 70, 72 68 C68 60, 66 50, 66 48 Z" fill="#27ae60"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ─── SOBRE / CARTA OVERLAY ─── -->
+<div id="envelopeOverlay">
+  <div id="envelopeBox">
+    <div id="envHint">✉️ Toca el sobre para abrirlo</div>
+    <svg id="envelopeSvg" width="200" height="140" viewBox="0 0 200 140" onclick="openEnvelope()">
+      <rect x="2" y="22" width="196" height="116" rx="10" fill="#fff8e8" stroke="#c8a870" stroke-width="2"/>
+      <path id="envFlap" d="M2 22 L100 90 L198 22 Z" fill="#f5e8c8" stroke="#c8a870" stroke-width="1.5"
+        style="transform-origin:100px 22px; transition: transform 0.8s ease, opacity 0.6s ease"/>
+      <path d="M2 138 L80 80 M198 138 L120 80" fill="none" stroke="#c8a870" stroke-width="1.2"/>
+      <circle cx="100" cy="90" r="16" fill="#c0445a"/>
+      <circle cx="100" cy="90" r="11" fill="#e05070"/>
+      <text x="100" y="94" text-anchor="middle" font-size="11" fill="white" font-family="serif" font-weight="bold">♥</text>
+    </svg>
+
+    <div id="letterScroll">
+      <div class="letter-paper">
+        <div class="lines"></div>
+        <div class="letter-deco">🌸 🌷 🌸</div>
+        <div class="letter-greeting">Querida mamá,</div>
+        <div class="letter-body" id="letterText">
+          Hoy quería regalarte algo distinto: un viaje por nuestros mejores recuerdos.
+          <br><br>
+          Cada una de estas fotos es un instante que guardo conmigo. Gracias por aguantarme siempre, por tus consejos y por ser mi refugio cuando las cosas se tuercen.
+          <br><br>
+          Me has enseñado a tirar para adelante con ganas y a cuidar de los míos como tú lo haces.
+          <br><br>
+          No me alcanzan las palabras para darte las gracias por todo. Te quiero muchísimo, hoy y siempre.
+        </div>
+        <div class="letter-sign">Con todo mi amor ♡<br>
+          <span style="font-size:0.85rem;opacity:0.7">Gonzalo</span>
+        </div>
+        <button id="btnCierre" onclick="mostrarCierre()">Ver dedicatoria final 🌸</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PANTALLA DE CIERRE ─── -->
+<div id="closingScreen">
+  <canvas id="closingCanvas"></canvas>
+  <div class="closing-emoji">🌸</div>
+  <div class="closing-title">Feliz Día<br>de la Madre</div>
+  <div class="closing-sub">
+    Gracias por ser la mejor mamá del mundo.<br>
+    Te quiero hoy y siempre.
+  </div>
+  <div class="closing-heart-big">❤️</div>
+  <div class="closing-hearts">♡ ♡ ♡</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
